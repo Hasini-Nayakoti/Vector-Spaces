@@ -1,0 +1,122 @@
+export const PROJECT_META = {
+  title: 'Vector Space Explorer',
+  subtitle: 'An Interactive Guide to Vector Spaces, Basis and Dimension',
+  subject: 'Engineering Mathematics',
+  topic: 'Module 2 – Vector Spaces, Basis and Dimension',
+};
+
+export const MODULES = [
+  {
+    id: 'vector-spaces',
+    order: 1,
+    title: 'Vector Spaces',
+    navLabel: 'Vector Spaces',
+    path: '/vector-spaces',
+    owner: 'Srinandan',
+    status: 'available',
+    iconName: 'Compass',
+    shortDescription:
+      'Foundational definitions, fields, all 8 vector space axioms, interactive axiom explorer, and examples vs. non-examples.',
+    roadmapRole: 'Defines the algebraic structure (V, +, ·) over a field.',
+    plannedTopics: [
+      'Introduction to Vectors, Fields & Vector Spaces',
+      'The Eight Vector Space Axioms',
+      'Interactive Axiom Explorer (R² & R³)',
+      'Examples & Non-Examples of Vector Spaces',
+      'Key Takeaways & Knowledge Check Quiz',
+    ],
+  },
+  {
+    id: 'vector-operations',
+    order: 2,
+    title: 'Vector Operations',
+    navLabel: 'Vector Operations',
+    path: '/vector-operations',
+    owner: 'Anudeep',
+    status: 'under-development',
+    iconName: 'MoveUpRight',
+    shortDescription:
+      'Explore vector addition, subtraction, scalar scaling, linear combinations, and 2D geometric transformations.',
+    roadmapRole: 'Applies operations inside a vector space to build combinations.',
+    plannedTopics: [
+      'Vector addition',
+      'Vector subtraction',
+      'Scalar multiplication',
+      'Linear combinations',
+      'Interactive 2D vector visualization',
+    ],
+  },
+  {
+    id: 'subspaces',
+    order: 3,
+    title: 'Subspace Analyzer',
+    navLabel: 'Subspace Analyzer',
+    path: '/subspaces',
+    owner: 'Vaishnavi',
+    status: 'under-development',
+    iconName: 'Layers',
+    shortDescription:
+      'Verify whether a subset satisfies the zero-vector test and closure axioms to form a valid subspace.',
+    roadmapRole: 'Identifies closed subsets that inherit the vector space structure.',
+    plannedTopics: [
+      'Definition of subspace',
+      'Subspace conditions',
+      'Closure under addition',
+      'Closure under scalar multiplication',
+      'Zero vector verification',
+      'Supported subspace examples',
+    ],
+  },
+  {
+    id: 'independence',
+    order: 4,
+    title: 'Linear Independence Tester',
+    navLabel: 'Independence Tester',
+    path: '/independence',
+    owner: 'Hasini',
+    status: 'under-development',
+    iconName: 'GitBranch',
+    shortDescription:
+      'Test sets of vectors for linear independence using matrix representations, Gaussian elimination, and rank.',
+    roadmapRole: 'Removes redundant vectors to isolate minimal generating sets.',
+    plannedTopics: [
+      'Linear independence',
+      'Linear dependence',
+      'Matrix representation',
+      'Gaussian elimination',
+      'Rank calculation',
+      'Interactive vector input',
+    ],
+  },
+  {
+    id: 'basis-dimension',
+    order: 5,
+    title: 'Basis & Dimension',
+    navLabel: 'Basis & Dimension',
+    path: '/basis-dimension',
+    owner: 'Prem',
+    status: 'under-development',
+    iconName: 'Box',
+    shortDescription:
+      'Compute span, identify pivot columns, construct a basis, and determine the dimension of a space.',
+    roadmapRole: 'Combines span and independence to measure space size.',
+    plannedTopics: [
+      'Span',
+      'Basis',
+      'Dimension',
+      'Pivot columns',
+      'Basis identification',
+      'Dimension calculation',
+    ],
+  },
+];
+
+export const NAV_ITEMS = [
+  { label: 'Dashboard', path: '/', iconName: 'LayoutDashboard' },
+  { label: 'Vector Spaces', path: '/vector-spaces', iconName: 'Compass' },
+  { label: 'Vector Operations', path: '/vector-operations', iconName: 'MoveUpRight' },
+  { label: 'Subspace Analyzer', path: '/subspaces', iconName: 'Layers' },
+  { label: 'Independence Tester', path: '/independence', iconName: 'GitBranch' },
+  { label: 'Basis & Dimension', path: '/basis-dimension', iconName: 'Box' },
+  { label: 'About Project', path: '/about', iconName: 'Info' },
+];
