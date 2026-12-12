@@ -194,14 +194,28 @@ To build your module independently without merge conflicts:
 
 ---
 
-## Deployment Guide (Render Backend + Vercel Frontend)
+## Deployment Guide (Render)
 
-1. **Deploy the Backend on Render**:
-   - Create a new **Blueprint** or **Web Service** on [Render](https://render.com) connected to this GitHub repository (uses `render.yaml` with `rootDir: backend`).
-   - Once deployed, copy the live backend URL (e.g., `https://vector-space-explorer-api.onrender.com`) and verify `/api/health`.
-2. **Deploy the Frontend on Vercel**:
-   - Import the same GitHub repository into [Vercel](https://vercel.com).
-   - Set **Root Directory** to `frontend` and **Framework Preset** to `Vite`.
-   - Add an Environment Variable: `VITE_API_BASE_URL` = your live Render backend URL (no trailing slash).
-   - Deploy (`frontend/vercel.json` handles React Router SPA rewrites automatically).
+You can deploy both the **FastAPI Backend** and **React + Vite Frontend** on [Render](https://render.com) using a single Blueprint:
+
+### Option A: One-Click Blueprint Deploy (Recommended)
+1. Sign in to [Render](https://render.com) with GitHub.
+2. Click **New +** → **Blueprint** and connect `Hasini-Nayakoti/Vector-Spaces`.
+3. Render reads [`render.yaml`](./render.yaml) and automatically provisions both services:
+   - `vector-space-explorer-api` (Python Web Service, Free plan)
+   - `vector-space-explorer-frontend` (Static Site, automatically wired to the backend URL via `VITE_API_BASE_URL` and configured with SPA routing rewrites)
+4. Click **Apply** and wait for both builds to finish, then open the `vector-space-explorer-frontend` URL.
+
+### Option B: Manual Setup on Render
+1. **Backend Web Service**:
+   - Root Directory: `backend`
+   - Build Command: `pip install -r requirements.txt`
+   - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   - Environment Variable: `PYTHON_VERSION=3.12.10`
+2. **Frontend Static Site**:
+   - Root Directory: `frontend`
+   - Build Command: `npm install && npm run build`
+   - Publish Directory: `dist`
+   - Environment Variable: `VITE_API_BASE_URL` = your Render backend URL (e.g., `https://vector-space-explorer-api.onrender.com`)
+   - Redirects/Rewrites rule: Source `/*` → Destination `/index.html` → Action `Rewrite`
 
